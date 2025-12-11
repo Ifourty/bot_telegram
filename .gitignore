@@ -1,0 +1,6 @@
+﻿.env
+scrapper_session.session
+*/__pycache__/
+discord_bot/commands/__pycache__
+core/entities/__pycache__
+core/services/__pycache__
