@@ -13,8 +13,14 @@ class DiscordBot(commands.Bot):
         
         try:
             print("Syncing commands...")
-            synced = await self.tree.sync(guild=discord.Object(id=self.GUILD_ID))
-            print(f"Synced {len(synced)} commands to guild {self.GUILD_ID}")
+            # Sync commands to test server
+            if(self.GUILD_ID is not None):
+                synced = await self.tree.sync(guild=discord.Object(id=self.GUILD_ID))
+                print(f"Synced {len(synced)} commands to guild {self.GUILD_ID}")
+            # Sync global commands
+            else:
+                globalsynced = await self.tree.sync()
+                print(f"Synced {len(globalsynced)} global commands")
         except Exception as e:
             print(f"Error syncing commands: {e}")
 

@@ -5,3 +5,4 @@ discord_bot/commands/__pycache__
 core/entities/__pycache__
 core/services/__pycache__
 download
+discord_bot/utils/__pycache__

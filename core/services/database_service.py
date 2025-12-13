@@ -1,5 +1,5 @@
 
-def connectToDb():
+def connect_to_db():
     import os
     import mysql.connector
     from mysql.connector import Error
@@ -20,12 +20,12 @@ def connectToDb():
         print(f"Error while connecting to MySQL: {e}")
         return None
     
-def closeDbConnection(connection):
+def close_db_connection(connection):
     if connection and connection.is_connected():
         connection.close() 
 
-def insertOne(data : dict, table : str):
-    connection = connectToDb()
+def insert_one(data : dict, table : str):
+    connection = connect_to_db()
     if not connection:
         return False
 
@@ -42,13 +42,13 @@ def insertOne(data : dict, table : str):
         return False
     finally:
         cursor.close()
-        closeDbConnection(connection)
+        close_db_connection(connection)
 
-def insertMany(data_list : list[dict], table : str):
+def insert_many(data_list : list[dict], table : str):
     if not data_list:
         return False
 
-    connection = connectToDb()
+    connection = connect_to_db()
     if not connection:
         return False
 
@@ -66,10 +66,10 @@ def insertMany(data_list : list[dict], table : str):
         return False
     finally:
         cursor.close()
-        closeDbConnection(connection)
+        close_db_connection(connection)
 
-def fetch(query: str, params: tuple = ()):
-    connection = connectToDb()
+def fetch_db(query: str, params: tuple = ()):
+    connection = connect_to_db()
     if not connection:
         return None
 
@@ -83,4 +83,4 @@ def fetch(query: str, params: tuple = ()):
         return None
     finally:
         cursor.close()
-        closeDbConnection(connection)
+        close_db_connection(connection)

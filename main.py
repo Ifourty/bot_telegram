@@ -3,6 +3,7 @@ from telegram_bot.bot import start_bot
 from discord_bot.bot import run_discord_bot
 
 async def main():
+    
     await start_bot()
     await run_discord_bot()
 

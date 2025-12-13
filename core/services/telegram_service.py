@@ -4,7 +4,7 @@ from core.entities.Post import Post
 import os
 from telegram_bot.bot import get_client
 
-async def getLastMessages(nb_post: int, channel_name: str):
+async def get_last_messages(nb_post: int, channel_name: str):
     client = get_client()
     posts = []
     for i in range(nb_post):
