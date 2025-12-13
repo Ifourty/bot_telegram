@@ -4,3 +4,4 @@ scrapper_session.session
 discord_bot/commands/__pycache__
 core/entities/__pycache__
 core/services/__pycache__
+download
